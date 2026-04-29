@@ -1,0 +1,701 @@
+{
+  "startingEncounterId": "giant-spider",
+  "encounters": [
+    {
+      "id": "giant-spider",
+      "character": {
+        "name": "Giant Spider",
+        "statsByLevel": [
+          {
+            "health": 643,
+            "attack": 60,
+            "magic": 0,
+            "defense": 32
+          }
+        ],
+        "abilities": [
+          {
+            "name": "Bite",
+            "description": "Physical, deals moderate damage. Scales off Attack, reduced by Defense.",
+            "effects": [
+              {
+                "kind": "damage",
+                "value": {
+                  "flat": 80,
+                  "scalings": [
+                    {
+                      "stat": "attack",
+                      "source": "self",
+                      "percentage": 0.01,
+                      "operation": "multiply"
+                    },
+                    {
+                      "stat": "defense",
+                      "source": "enemy",
+                      "percentage": -0.005,
+                      "operation": "multiply"
+                    }
+                  ]
+                },
+                "target": "enemy"
+              }
+            ]
+          },
+          {
+            "name": "Web Throw",
+            "description": "Physical, deals light damage and lowers the hero's Defense for two turns.",
+            "effects": [
+              {
+                "kind": "damage",
+                "value": {
+                  "flat": 50,
+                  "scalings": [
+                    {
+                      "stat": "attack",
+                      "source": "self",
+                      "percentage": 0.008,
+                      "operation": "multiply"
+                    },
+                    {
+                      "stat": "defense",
+                      "source": "enemy",
+                      "percentage": -0.005,
+                      "operation": "multiply"
+                    }
+                  ]
+                },
+                "target": "enemy"
+              },
+              {
+                "kind": "debuff",
+                "value": {
+                  "flat": 8,
+                  "scalings": []
+                },
+                "target": "enemy",
+                "affectedStat": "defense",
+                "duration": 2
+              }
+            ]
+          },
+          {
+            "name": "Pounce",
+            "description": "Physical, deals heavy damage. Scales off Attack, reduced by Defense.",
+            "effects": [
+              {
+                "kind": "damage",
+                "value": {
+                  "flat": 110,
+                  "scalings": [
+                    {
+                      "stat": "attack",
+                      "source": "self",
+                      "percentage": 0.012,
+                      "operation": "multiply"
+                    },
+                    {
+                      "stat": "defense",
+                      "source": "enemy",
+                      "percentage": -0.005,
+                      "operation": "multiply"
+                    }
+                  ]
+                },
+                "target": "enemy"
+              }
+            ]
+          },
+          {
+            "name": "Skitter",
+            "description": "No damage, raises the spider's Defense for two turns.",
+            "effects": [
+              {
+                "kind": "buff",
+                "value": {
+                  "flat": 10,
+                  "scalings": []
+                },
+                "target": "self",
+                "affectedStat": "defense",
+                "duration": 2
+              }
+            ]
+          }
+        ]
+      },
+      "baseXP": 10,
+      "recommendedLevel": 1,
+      "nextEncounterIds": [
+        "goblin-warrior"
+      ]
+    },
+    {
+      "id": "goblin-warrior",
+      "character": {
+        "name": "Goblin Warrior",
+        "statsByLevel": [
+          {
+            "health": 720,
+            "attack": 68,
+            "magic": 0,
+            "defense": 36
+          }
+        ],
+        "abilities": [
+          {
+            "name": "Rusty Blade",
+            "description": "Physical, deals moderate damage. Scales off Attack, reduced by Defense.",
+            "effects": [
+              {
+                "kind": "damage",
+                "value": {
+                  "flat": 90,
+                  "scalings": [
+                    {
+                      "stat": "attack",
+                      "source": "self",
+                      "percentage": 0.01,
+                      "operation": "multiply"
+                    },
+                    {
+                      "stat": "defense",
+                      "source": "enemy",
+                      "percentage": -0.005,
+                      "operation": "multiply"
+                    }
+                  ]
+                },
+                "target": "enemy"
+              }
+            ]
+          },
+          {
+            "name": "Dirty Kick",
+            "description": "Physical, deals light damage and lowers the target's Defense for two turns.",
+            "effects": [
+              {
+                "kind": "damage",
+                "value": {
+                  "flat": 60,
+                  "scalings": [
+                    {
+                      "stat": "attack",
+                      "source": "self",
+                      "percentage": 0.008,
+                      "operation": "multiply"
+                    },
+                    {
+                      "stat": "defense",
+                      "source": "enemy",
+                      "percentage": -0.005,
+                      "operation": "multiply"
+                    }
+                  ]
+                },
+                "target": "enemy"
+              },
+              {
+                "kind": "debuff",
+                "value": {
+                  "flat": 10,
+                  "scalings": []
+                },
+                "target": "enemy",
+                "affectedStat": "defense",
+                "duration": 2
+              }
+            ]
+          },
+          {
+            "name": "Frenzy",
+            "description": "No damage, raises the user's Attack for two turns.",
+            "effects": [
+              {
+                "kind": "buff",
+                "value": {
+                  "flat": 12,
+                  "scalings": []
+                },
+                "target": "self",
+                "affectedStat": "attack",
+                "duration": 2
+              }
+            ]
+          },
+          {
+            "name": "Headbutt",
+            "description": "Physical, deals heavy damage. Scales off Attack, reduced by Defense.",
+            "effects": [
+              {
+                "kind": "damage",
+                "value": {
+                  "flat": 125,
+                  "scalings": [
+                    {
+                      "stat": "attack",
+                      "source": "self",
+                      "percentage": 0.012,
+                      "operation": "multiply"
+                    },
+                    {
+                      "stat": "defense",
+                      "source": "enemy",
+                      "percentage": -0.005,
+                      "operation": "multiply"
+                    }
+                  ]
+                },
+                "target": "enemy"
+              }
+            ]
+          }
+        ]
+      },
+      "baseXP": 18,
+      "recommendedLevel": 2,
+      "nextEncounterIds": [
+        "goblin-mage"
+      ]
+    },
+    {
+      "id": "goblin-mage",
+      "character": {
+        "name": "Goblin Mage",
+        "statsByLevel": [
+          {
+            "health": 680,
+            "attack": 20,
+            "magic": 72,
+            "defense": 28
+          }
+        ],
+        "abilities": [
+          {
+            "name": "Firebolt",
+            "description": "Magic, deals moderate damage. Scales off Magic.",
+            "effects": [
+              {
+                "kind": "damage",
+                "value": {
+                  "flat": 95,
+                  "scalings": [
+                    {
+                      "stat": "magic",
+                      "source": "self",
+                      "percentage": 0.01,
+                      "operation": "multiply"
+                    }
+                  ]
+                },
+                "target": "enemy"
+              }
+            ]
+          },
+          {
+            "name": "Arcane Surge",
+            "description": "No damage, raises the user's Magic for two turns.",
+            "effects": [
+              {
+                "kind": "buff",
+                "value": {
+                  "flat": 14,
+                  "scalings": []
+                },
+                "target": "self",
+                "affectedStat": "magic",
+                "duration": 2
+              }
+            ]
+          },
+          {
+            "name": "Mana Drain",
+            "description": "Magic, deals light damage and lowers the target's Magic for two turns. Scales off Magic.",
+            "effects": [
+              {
+                "kind": "damage",
+                "value": {
+                  "flat": 60,
+                  "scalings": [
+                    {
+                      "stat": "magic",
+                      "source": "self",
+                      "percentage": 0.008,
+                      "operation": "multiply"
+                    }
+                  ]
+                },
+                "target": "enemy"
+              },
+              {
+                "kind": "debuff",
+                "value": {
+                  "flat": 10,
+                  "scalings": []
+                },
+                "target": "enemy",
+                "affectedStat": "magic",
+                "duration": 2
+              }
+            ]
+          },
+          {
+            "name": "Hex Shield",
+            "description": "No damage, raises the user's Defense for two turns.",
+            "effects": [
+              {
+                "kind": "buff",
+                "value": {
+                  "flat": 10,
+                  "scalings": []
+                },
+                "target": "self",
+                "affectedStat": "defense",
+                "duration": 2
+              }
+            ]
+          }
+        ]
+      },
+      "baseXP": 28,
+      "recommendedLevel": 3,
+      "nextEncounterIds": [
+        "witch"
+      ]
+    },
+    {
+      "id": "witch",
+      "character": {
+        "name": "Witch",
+        "statsByLevel": [
+          {
+            "health": 760,
+            "attack": 18,
+            "magic": 88,
+            "defense": 30
+          }
+        ],
+        "abilities": [
+          {
+            "name": "Shadow Bolt",
+            "description": "Magic, deals heavy damage. Scales off Magic.",
+            "effects": [
+              {
+                "kind": "damage",
+                "value": {
+                  "flat": 130,
+                  "scalings": [
+                    {
+                      "stat": "magic",
+                      "source": "self",
+                      "percentage": 0.012,
+                      "operation": "multiply"
+                    }
+                  ]
+                },
+                "target": "enemy"
+              }
+            ]
+          },
+          {
+            "name": "Drain Life",
+            "description": "Magic, deals light damage and heals the witch for the same amount. Scales off Magic.",
+            "effects": [
+              {
+                "kind": "damage",
+                "value": {
+                  "flat": 70,
+                  "scalings": [
+                    {
+                      "stat": "magic",
+                      "source": "self",
+                      "percentage": 0.008,
+                      "operation": "multiply"
+                    }
+                  ]
+                },
+                "target": "enemy"
+              },
+              {
+                "kind": "heal",
+                "value": {
+                  "flat": 70,
+                  "scalings": [
+                    {
+                      "stat": "magic",
+                      "source": "self",
+                      "percentage": 0.008,
+                      "operation": "multiply"
+                    }
+                  ]
+                },
+                "target": "self"
+              }
+            ]
+          },
+          {
+            "name": "Curse",
+            "description": "Lowers the hero's Attack for two turns.",
+            "effects": [
+              {
+                "kind": "debuff",
+                "value": {
+                  "flat": 12,
+                  "scalings": []
+                },
+                "target": "enemy",
+                "affectedStat": "attack",
+                "duration": 2
+              }
+            ]
+          },
+          {
+            "name": "Dark Pact",
+            "description": "No damage, raises the witch's Magic for two turns at the cost of some of her own HP.",
+            "effects": [
+              {
+                "kind": "buff",
+                "value": {
+                  "flat": 18,
+                  "scalings": []
+                },
+                "target": "self",
+                "affectedStat": "magic",
+                "duration": 2
+              },
+              {
+                "kind": "damage",
+                "value": {
+                  "flat": 45,
+                  "scalings": []
+                },
+                "target": "self"
+              }
+            ]
+          }
+        ]
+      },
+      "baseXP": 40,
+      "recommendedLevel": 4,
+      "nextEncounterIds": [
+        "dragon"
+      ]
+    },
+    {
+      "id": "dragon",
+      "character": {
+        "name": "Dragon",
+        "statsByLevel": [
+          {
+            "health": 1150,
+            "attack": 92,
+            "magic": 110,
+            "defense": 48
+          }
+        ],
+        "abilities": [
+          {
+            "name": "Flame Breath",
+            "description": "Magic, deals heavy damage. Scales off Magic.",
+            "effects": [
+              {
+                "kind": "damage",
+                "value": {
+                  "flat": 160,
+                  "scalings": [
+                    {
+                      "stat": "magic",
+                      "source": "self",
+                      "percentage": 0.012,
+                      "operation": "multiply"
+                    }
+                  ]
+                },
+                "target": "enemy"
+              }
+            ]
+          },
+          {
+            "name": "Claw Swipe",
+            "description": "Physical, deals moderate damage. Scales off Attack, reduced by Defense.",
+            "effects": [
+              {
+                "kind": "damage",
+                "value": {
+                  "flat": 120,
+                  "scalings": [
+                    {
+                      "stat": "attack",
+                      "source": "self",
+                      "percentage": 0.01,
+                      "operation": "multiply"
+                    },
+                    {
+                      "stat": "defense",
+                      "source": "enemy",
+                      "percentage": -0.005,
+                      "operation": "multiply"
+                    }
+                  ]
+                },
+                "target": "enemy"
+              }
+            ]
+          },
+          {
+            "name": "Intimidate",
+            "description": "No damage, lowers the target's Attack for two turns.",
+            "effects": [
+              {
+                "kind": "debuff",
+                "value": {
+                  "flat": 14,
+                  "scalings": []
+                },
+                "target": "enemy",
+                "affectedStat": "attack",
+                "duration": 2
+              }
+            ]
+          },
+          {
+            "name": "Dragon Scales",
+            "description": "No damage, raises the user's Defense for two turns.",
+            "effects": [
+              {
+                "kind": "buff",
+                "value": {
+                  "flat": 16,
+                  "scalings": []
+                },
+                "target": "self",
+                "affectedStat": "defense",
+                "duration": 2
+              }
+            ]
+          }
+        ]
+      },
+      "baseXP": 60,
+      "recommendedLevel": 5,
+      "nextEncounterIds": []
+    }
+  ],
+  "playerCharacter": {
+    "name": "Knight",
+    "statsByLevel": [
+      {
+        "health": 700,
+        "attack": 58,
+        "magic": 30,
+        "defense": 38
+      },
+      {
+        "health": 780,
+        "attack": 66,
+        "magic": 36,
+        "defense": 44
+      },
+      {
+        "health": 870,
+        "attack": 75,
+        "magic": 42,
+        "defense": 50
+      },
+      {
+        "health": 970,
+        "attack": 84,
+        "magic": 48,
+        "defense": 56
+      },
+      {
+        "health": 1080,
+        "attack": 94,
+        "magic": 55,
+        "defense": 63
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Slash",
+        "description": "Physical, deals moderate damage. Scales off Attack, reduced by target's Defense.",
+        "effects": [
+          {
+            "kind": "damage",
+            "value": {
+              "flat": 90,
+              "scalings": [
+                {
+                  "stat": "attack",
+                  "source": "self",
+                  "percentage": 0.01,
+                  "operation": "multiply"
+                },
+                {
+                  "stat": "defense",
+                  "source": "enemy",
+                  "percentage": -0.005,
+                  "operation": "multiply"
+                }
+              ]
+            },
+            "target": "enemy"
+          }
+        ]
+      },
+      {
+        "name": "Shield Up",
+        "description": "No damage, raises the knight's Defense for two turns.",
+        "effects": [
+          {
+            "kind": "buff",
+            "value": {
+              "flat": 12,
+              "scalings": []
+            },
+            "target": "self",
+            "affectedStat": "defense",
+            "duration": 2
+          }
+        ]
+      },
+      {
+        "name": "Battle Cry",
+        "description": "No damage, raises the knight's Attack for two turns.",
+        "effects": [
+          {
+            "kind": "buff",
+            "value": {
+              "flat": 12,
+              "scalings": []
+            },
+            "target": "self",
+            "affectedStat": "attack",
+            "duration": 2
+          }
+        ]
+      },
+      {
+        "name": "Second Wind",
+        "description": "Heals the knight for a moderate amount. Scales off Magic.",
+        "effects": [
+          {
+            "kind": "heal",
+            "value": {
+              "flat": 85,
+              "scalings": [
+                {
+                  "stat": "magic",
+                  "source": "self",
+                  "percentage": 0.01,
+                  "operation": "multiply"
+                }
+              ]
+            },
+            "target": "self"
+          }
+        ]
+      }
+    ]
+  },
+  "xpNeededForLevelUp": [10, 28, 56, 96, 150]
+}

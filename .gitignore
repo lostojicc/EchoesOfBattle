@@ -113,6 +113,9 @@ StyleCopReport.xml
 *.svclog
 *.scc
 
+# Unity .meta files should be versioned inside the client project
+!Client/**/*.meta
+
 # Chutzpah Test files
 _Chutzpah*
 
@@ -301,6 +304,9 @@ FakesAssemblies/
 .ntvs_analysis.dat
 node_modules/
 
+# Local .NET CLI state
+.dotnet/
+
 # Visual Studio 6 build log
 *.plg
 
@@ -416,3 +422,28 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+# Unity generated folders and files
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Mm]emoryCaptures/
+[Uu]ser[Ss]ettings/
+
+# Unity auto-generated metadata for IDEs and local tooling
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Unity addressables local cache
+Client/Assets/AddressableAssetsData/*.bin*
+
+# Crash reports
+sysinfo.txt

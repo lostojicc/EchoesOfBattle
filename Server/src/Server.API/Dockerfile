@@ -1,30 +1,31 @@
-# See https://aka.ms/customizecontainer to learn how to customize your debug container and how Visual Studio uses this Dockerfile to build your images for faster debugging.
+# Render-friendly Dockerfile for the modular server layout.
+# Build context should be the Server folder.
 
-# This stage is used when running from VS in fast mode (Default for Debug configuration)
 FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
-USER $APP_UID
 WORKDIR /app
-EXPOSE 8080
-EXPOSE 8081
+EXPOSE 10000
 
-
-# This stage is used to build the service project
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["Server.API/Server.API.csproj", "Server.API/"]
-RUN dotnet restore "./Server.API/Server.API.csproj"
-COPY . .
-WORKDIR "/src/Server.API"
-RUN dotnet build "./Server.API.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
-# This stage is used to publish the service project to be copied to the final stage
+COPY ["src/Server.API/Server.API.csproj", "src/Server.API/"]
+COPY ["src/Modules/Registry/Server.Registry.API/Server.Registry.API.csproj", "src/Modules/Registry/Server.Registry.API/"]
+COPY ["src/Modules/Registry/Server.Registry.Core/Server.Registry.Core.csproj", "src/Modules/Registry/Server.Registry.Core/"]
+COPY ["src/Modules/Registry/Server.Registry.Infrastructure/Server.Registry.Infrastructure.csproj", "src/Modules/Registry/Server.Registry.Infrastructure/"]
+
+RUN dotnet restore "./src/Server.API/Server.API.csproj"
+
+COPY . .
+WORKDIR "/src/src/Server.API"
+RUN dotnet build "./Server.API.csproj" -c $BUILD_CONFIGURATION -o /app/build --no-restore
+
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "./Server.API.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "./Server.API.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false --no-restore
 
-# This stage is used in production or when running from VS in regular mode (Default when not using the Debug configuration)
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
-ENTRYPOINT ["dotnet", "Server.API.dll"]
+
+ENTRYPOINT ["sh", "-c", "ASPNETCORE_URLS=http://0.0.0.0:${PORT:-10000} dotnet Server.API.dll"]
